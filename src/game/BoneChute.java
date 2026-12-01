@@ -2,6 +2,7 @@ package game;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.Random;
 import java.awt.Graphics;
 import java.awt.Toolkit;
 
@@ -21,6 +22,7 @@ public class BoneChute extends JPanel implements Runnable{
 	public int index;
 	public int counter;
 	public double score = 0;
+	private Random random = new Random();
 	
 	public BoneChute() {}
 	public BoneChute(String title, int width, int height) {
@@ -57,6 +59,7 @@ public class BoneChute extends JPanel implements Runnable{
 		player.update();
 		plat.update();
 		plat2.update();
+
 	}
 	public void render(Graphics g) {
 		player.render(g);

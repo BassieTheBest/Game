@@ -34,11 +34,9 @@ public class ChutePlayer extends GameObject implements KeyListener{
 			this.x += this.speed;
 		}
 		if (this.x < 0-75) {
-			System.out.println("FD");
 			this.x = 798;
 		}
-		if (this.x > 750+75) {
-			System.out.println("lk");
+		if (this.x > 750+55) {
 			this.x = -48;
 		}
 		
