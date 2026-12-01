@@ -18,9 +18,8 @@ public class BoneChute extends JPanel implements Runnable{
 	public ChutePlayer player;
 	public BoneObs plat;
 	public BoneObs plat2;
-	public int index;
-	public int counter;
-	public double score = 0;
+	public int score = 0;
+	public boolean point = false;
 	
 	public BoneChute() {}
 	public BoneChute(String title, int width, int height) {
@@ -40,8 +39,8 @@ public class BoneChute extends JPanel implements Runnable{
 		
 		this.player = new ChutePlayer();
 		this.addKeyListener(this.player);
-		this.plat = new BoneObs(0,50,1,300,20,Color.red);
-		this.plat2 = new BoneObs(500,50,1,300,20,Color.red);
+		this.plat = new BoneObs(0,650,1,300,20,Color.red);
+		this.plat2 = new BoneObs(500,650,1,300,20,Color.red);
 		
 		this.window.setVisible(true);
 		this.requestFocusInWindow();
@@ -54,15 +53,33 @@ public class BoneChute extends JPanel implements Runnable{
 			plat2.speed = 0;
 			player.speed = 0;
 		}
-		player.update();
-		plat.update();
-		plat2.update();
-
+		else {
+			player.update();
+			plat.update();
+			plat2.update();
+		}
+		if (plat.y+plat.height <= 0 && point == false) { 
+			score++;
+			if (score%5 == 0 && score!=0) {
+				plat.speed += .1;
+				plat2.speed += .05;
+				point = true;
+			}
+			
+		}
+		else {
+				point = false;
+			}
+		
 	}
+	
 	public void render(Graphics g) {
 		player.render(g);
 		plat.render(g);
 		plat2.render(g);
+		
+		g.setFont(g.getFont().deriveFont(24f));
+		g.drawString("Score: "+ score, 300, 300);
 	}
 	
 	@Override

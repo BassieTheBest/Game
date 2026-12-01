@@ -33,10 +33,10 @@ public class ChutePlayer extends GameObject implements KeyListener{
 		if (this.keyCode == 39) {
 			this.x += this.speed;
 		}
-		if (this.x < 0-75) {
+		if (this.x <= 0-55) {
 			this.x = 798;
 		}
-		if (this.x > 750+55) {
+		if (this.x >= 750+55) {
 			this.x = -48;
 		}
 		
