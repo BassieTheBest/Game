@@ -57,6 +57,16 @@ public class BoneChute extends JPanel implements Runnable{
 			player.update();
 			plat.update();
 			plat2.update();
+			if (score >= 1) {
+				if (plat.x >= 350) {
+					plat2.x = plat.x-100;
+				}
+				if (plat.x <= 275) {
+					plat2.x = plat.x+plat.width+100;
+				}
+			}
+			
+			
 		}
 		if (plat.y+plat.height <= 0 && point == false) { 
 			score++;
@@ -65,7 +75,6 @@ public class BoneChute extends JPanel implements Runnable{
 				plat2.speed += .05;
 				point = true;
 			}
-			
 		}
 		else {
 				point = false;
