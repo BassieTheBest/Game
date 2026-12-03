@@ -71,8 +71,8 @@ public class BoneChute extends JPanel implements Runnable{
 		if (plat.y+plat.height <= 0 && point == false) { 
 			score++;
 			if (score%5 == 0 && score!=0) {
-				plat.speed += .1;
-				plat2.speed += .05;
+				plat.speed += .02;
+				plat2.speed += .02;
 				point = true;
 			}
 		}
